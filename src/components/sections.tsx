@@ -95,9 +95,9 @@ export function Experience() {
 
 /* ------------------------------------------------------------------- Work */
 
-function FeaturedCard({ p, i }: { p: Project; i: number }) {
+function FeaturedCard({ p, i, wide }: { p: Project; i: number; wide?: boolean }) {
   return (
-    <Reveal delay={(i % 2) * 90} className="panel ticks group flex flex-col p-6 transition-colors hover:border-cyan/40 md:p-7">
+    <Reveal delay={(i % 2) * 90} className={`panel ticks group flex flex-col p-6 transition-colors hover:border-cyan/40 md:p-7 ${wide ? 'md:col-span-2' : ''}`}>
       <div className="mb-4 flex items-start justify-between gap-4">
         <div>
           <p className="font-mono text-[11px] uppercase tracking-wider text-cyan">
@@ -125,10 +125,19 @@ function FeaturedCard({ p, i }: { p: Project; i: number }) {
             </span>
           ))}
         </div>
-        {p.link && (
-          <a href={p.link} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 font-mono text-xs text-cyan hover:underline">
-            Code <ArrowUpRight size={14} aria-hidden="true" />
-          </a>
+        {(p.live || p.link) && (
+          <div className="flex items-center gap-4">
+            {p.live && (
+              <a href={p.live} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 font-mono text-xs text-cyan hover:underline">
+                Live <ArrowUpRight size={14} aria-hidden="true" />
+              </a>
+            )}
+            {p.link && (
+              <a href={p.link} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 font-mono text-xs text-cyan hover:underline">
+                Code <ArrowUpRight size={14} aria-hidden="true" />
+              </a>
+            )}
+          </div>
         )}
       </div>
     </Reveal>
@@ -179,7 +188,7 @@ export function Work() {
 
       <div className="grid gap-5 md:grid-cols-2">
         {featured.map((p, i) => (
-          <FeaturedCard key={p.title} p={p} i={i} />
+          <FeaturedCard key={p.title} p={p} i={i} wide={featured.length % 2 === 1 && i === featured.length - 1} />
         ))}
       </div>
 

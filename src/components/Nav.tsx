@@ -1,6 +1,8 @@
 import { useEffect, useState } from 'react';
-import { Download, Menu, X } from 'lucide-react';
+import { ArrowUpRight, Download, Menu, X } from 'lucide-react';
 import { RESUME_URL } from './ui';
+
+const SKILLS_HUB_URL = 'https://harshitraja-dev.github.io/claude-skills-hub/';
 
 const items = [
   { href: '#about', label: 'About' },
@@ -43,6 +45,11 @@ export default function Nav() {
               </a>
             </li>
           ))}
+          <li>
+            <a href={SKILLS_HUB_URL} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-0.5 rounded-md px-3 py-2 font-mono text-xs text-muted transition-colors hover:text-white">
+              Skills Hub <ArrowUpRight size={12} className="text-cyan" aria-hidden="true" />
+            </a>
+          </li>
           <li className="ml-2">
             <a href={RESUME_URL} download className="btn-ghost !px-3 !py-1.5 text-xs">
               <Download size={14} aria-hidden="true" /> Résumé
@@ -74,6 +81,16 @@ export default function Nav() {
                 </a>
               </li>
             ))}
+            <li>
+              <a
+                href={SKILLS_HUB_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center gap-1 rounded-md px-3 py-3 font-mono text-sm text-fg hover:bg-panel"
+              >
+                Skills Hub <ArrowUpRight size={14} className="text-cyan" aria-hidden="true" />
+              </a>
+            </li>
             <li className="mt-2">
               <a href={RESUME_URL} download className="btn-primary w-full justify-center">
                 <Download size={16} aria-hidden="true" /> Download résumé

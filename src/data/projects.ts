@@ -18,6 +18,7 @@ export interface Project {
   featured?: boolean;
   highlights?: string[];
   link?: string;
+  live?: string;
   work?: boolean;
 }
 
@@ -43,6 +44,18 @@ export const projects: Project[] = [
     categories: ['ai', 'dotnet'],
     featured: true,
     highlights: ['<50 ms cached answers', '8 file formats', 'Hybrid search'],
+  },
+  {
+    title: 'Claude Skills Hub',
+    tagline: 'Search engine for open-source Claude skills',
+    description:
+      'Searchable catalog of Claude Agent Skills, Claude Code plugins and plugin marketplaces. A daily GitHub Action crawls GitHub, parses each SKILL.md and plugin manifest, keeps only open-source-licensed repos, merges duplicate copies, sorts entries into categories and ranks them by 7-day star growth.',
+    tech: ['Node.js', 'GitHub GraphQL', 'GitHub Actions', 'JavaScript', 'GitHub Pages'],
+    categories: ['ai', 'web'],
+    featured: true,
+    highlights: ['Daily automated crawl', 'Open-source only', 'Trending by star growth'],
+    link: 'https://github.com/harshitraja-dev/claude-skills-hub',
+    live: 'https://harshitraja-dev.github.io/claude-skills-hub/',
   },
   {
     title: 'Floor Plan → 3D IFC',
