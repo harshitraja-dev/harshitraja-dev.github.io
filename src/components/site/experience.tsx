@@ -2,6 +2,7 @@ import { motion, useScroll } from "motion/react"
 import { useRef } from "react"
 
 import { Reveal, SectionHeading } from "@/components/site/shared"
+import { Skill } from "@/components/site/skill"
 import { education, experience } from "@/data/experience"
 
 export function Experience() {
@@ -46,7 +47,9 @@ export function Experience() {
                   </h4>
                   <ul className="mt-2 flex flex-wrap gap-x-4 gap-y-1.5 font-medium lg:flex-col">
                     {job.tags.map((tag) => (
-                      <li key={tag}>{tag}</li>
+                      <li key={tag}>
+                        <Skill name={tag} />
+                      </li>
                     ))}
                   </ul>
                 </div>

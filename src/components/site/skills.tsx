@@ -1,6 +1,7 @@
 import { motion } from "motion/react"
 
 import { SectionHeading } from "@/components/site/shared"
+import { Skill } from "@/components/site/skill"
 import { skillGroups } from "@/data/skills"
 
 const groups = [
@@ -28,7 +29,7 @@ export function Skills() {
               transition={{ staggerChildren: 0.03 }}
             >
               <dt className="font-semibold">{g.title}</dt>
-              <dd className="flex flex-wrap gap-x-5 gap-y-2 text-lg">
+              <dd className="flex flex-wrap gap-x-6 gap-y-3 text-lg">
                 {g.items.map((item) => (
                   <motion.span
                     key={item}
@@ -37,7 +38,7 @@ export function Skills() {
                       show: { opacity: 1, y: 0 },
                     }}
                   >
-                    {item}
+                    <Skill name={item} />
                   </motion.span>
                 ))}
               </dd>
