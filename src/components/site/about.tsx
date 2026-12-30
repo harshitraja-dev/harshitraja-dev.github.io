@@ -1,6 +1,7 @@
 import { motion, useScroll, useTransform, type MotionValue } from "motion/react"
 import { useRef } from "react"
 
+import { Backdrop } from "@/components/site/backdrop"
 import { Reveal } from "@/components/site/shared"
 
 const statement =
@@ -43,35 +44,38 @@ export function About() {
   const words = statement.split(" ")
 
   return (
-    <section id="about" className="shell py-24 lg:py-36">
-      <h2 className="sr-only">About</h2>
-      <p
-        ref={ref}
-        className="relative max-w-5xl font-heading text-3xl leading-[1.25] font-medium tracking-tight sm:text-4xl lg:text-5xl lg:leading-[1.2]"
-      >
-        {words.map((word, i) => (
-          <Word
-            key={i}
-            progress={scrollYProgress}
-            range={[i / words.length, (i + 1) / words.length]}
-          >
-            {word}
-          </Word>
-        ))}
-      </p>
-      <div className="mt-20 grid gap-10 md:grid-cols-3 md:gap-8">
-        {fields.map((f, i) => (
-          <Reveal
-            key={f.title}
-            delay={i * 0.08}
-            className="border-t-2 border-foreground pt-5"
-          >
-            <h3 className="text-xl font-semibold">{f.title}</h3>
-            <p className="mt-3 leading-relaxed text-muted-foreground">
-              {f.text}
-            </p>
-          </Reveal>
-        ))}
+    <section id="about" className="relative isolate">
+      <Backdrop scene="about" />
+      <div className="shell py-24 lg:py-36">
+        <h2 className="sr-only">About</h2>
+        <p
+          ref={ref}
+          className="relative max-w-5xl font-heading text-3xl leading-[1.25] font-medium tracking-tight sm:text-4xl lg:text-5xl lg:leading-[1.2]"
+        >
+          {words.map((word, i) => (
+            <Word
+              key={i}
+              progress={scrollYProgress}
+              range={[i / words.length, (i + 1) / words.length]}
+            >
+              {word}
+            </Word>
+          ))}
+        </p>
+        <div className="mt-20 grid gap-10 md:grid-cols-3 md:gap-8">
+          {fields.map((f, i) => (
+            <Reveal
+              key={f.title}
+              delay={i * 0.08}
+              className="border-t-2 border-foreground pt-5"
+            >
+              <h3 className="text-xl font-semibold">{f.title}</h3>
+              <p className="mt-3 leading-relaxed text-muted-foreground">
+                {f.text}
+              </p>
+            </Reveal>
+          ))}
+        </div>
       </div>
     </section>
   )

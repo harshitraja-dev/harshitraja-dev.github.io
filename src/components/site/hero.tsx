@@ -2,6 +2,7 @@ import { ArrowDown, Download, Mail } from "lucide-react"
 import { AnimatePresence, motion, useScroll } from "motion/react"
 import { Suspense, lazy, useRef, useState } from "react"
 
+import { Backdrop } from "@/components/site/backdrop"
 import { GithubMark, LinkedinMark } from "@/components/site/shared"
 import { Button } from "@/components/ui/button"
 import { EMAIL, GITHUB_URL, LINKEDIN_URL, RESUME_URL } from "@/data/site"
@@ -27,7 +28,8 @@ export function Hero() {
   })
 
   return (
-    <section ref={section} className="border-b">
+    <section ref={section} className="relative isolate border-b">
+      <Backdrop scene="hero" />
       <div className="shell grid gap-x-10 lg:min-h-[calc(100svh-4rem)] lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)]">
         <motion.div
           className="flex flex-col justify-center pt-14 pb-8 lg:py-16"

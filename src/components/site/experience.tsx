@@ -1,6 +1,7 @@
 import { motion, useScroll } from "motion/react"
 import { useRef } from "react"
 
+import { Backdrop } from "@/components/site/backdrop"
 import { Reveal, SectionHeading } from "@/components/site/shared"
 import { Skill } from "@/components/site/skill"
 import { education, experience } from "@/data/experience"
@@ -13,7 +14,11 @@ export function Experience() {
   })
 
   return (
-    <section id="experience" className="border-y bg-card py-24 lg:py-32">
+    <section
+      id="experience"
+      className="relative isolate border-y bg-card py-24 lg:py-32"
+    >
+      <Backdrop scene="experience" />
       <div className="shell">
         <SectionHeading title="Experience" />
         <ol ref={list} className="relative mt-14 pl-7 sm:pl-10">

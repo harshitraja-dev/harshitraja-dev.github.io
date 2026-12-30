@@ -86,6 +86,9 @@
   --sidebar-ring: oklch(0.708 0 0);
   --signal: oklch(0.575 0.19 37);
   --stripe: oklch(0.955 0.006 235);
+  --glow-blue: oklch(0.8 0.075 240 / 55%);
+  --glow-teal: oklch(0.84 0.06 195 / 55%);
+  --glow-signal: oklch(0.82 0.1 50 / 42%);
 }
 
 .dark {
@@ -122,6 +125,9 @@
   --sidebar-ring: oklch(0.556 0 0);
   --signal: oklch(0.72 0.17 42);
   --stripe: oklch(0.275 0.013 245);
+  --glow-blue: oklch(0.5 0.1 245 / 38%);
+  --glow-teal: oklch(0.5 0.075 195 / 34%);
+  --glow-signal: oklch(0.6 0.15 42 / 24%);
 }
 
 @layer base {
@@ -175,4 +181,41 @@
   font-weight: 640;
   letter-spacing: -0.028em;
   line-height: 1.04;
+}
+
+/* Section backdrops: soft light that drifts slowly. See components/site/backdrop.tsx. */
+.glow {
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: infinite;
+  animation-direction: alternate;
+  will-change: transform;
+}
+@keyframes drift-a {
+  from {
+    transform: translate(-14%, -8%) scale(0.92);
+  }
+  to {
+    transform: translate(14%, 12%) scale(1.12);
+  }
+}
+@keyframes drift-b {
+  from {
+    transform: translate(16%, 10%) scale(1.1);
+  }
+  to {
+    transform: translate(-16%, -12%) scale(0.92);
+  }
+}
+@keyframes drift-c {
+  from {
+    transform: translate(-6%, 16%) scale(1);
+  }
+  to {
+    transform: translate(16%, -14%) scale(1.15);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .glow {
+    animation: none;
+  }
 }

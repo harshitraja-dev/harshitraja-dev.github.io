@@ -1,5 +1,6 @@
 import { motion } from "motion/react"
 
+import { Backdrop } from "@/components/site/backdrop"
 import { SectionHeading } from "@/components/site/shared"
 import { Skill } from "@/components/site/skill"
 import { skillGroups } from "@/data/skills"
@@ -11,7 +12,11 @@ const groups = [
 
 export function Skills() {
   return (
-    <section id="skills" className="border-y bg-card py-24 lg:py-32">
+    <section
+      id="skills"
+      className="relative isolate border-y bg-card py-24 lg:py-32"
+    >
+      <Backdrop scene="skills" />
       <div className="shell grid gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)]">
         <div className="lg:sticky lg:top-28 lg:self-start">
           <SectionHeading title="Skills">
