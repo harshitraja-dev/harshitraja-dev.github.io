@@ -1,7 +1,7 @@
 import { ArrowUpRight, Download, Menu, Moon, Sun } from "lucide-react"
 import { motion, useScroll, useSpring } from "motion/react"
 import { useTheme } from "next-themes"
-import { useState } from "react"
+import { useRef, useState } from "react"
 
 import { Button } from "@/components/ui/button"
 import {
@@ -31,6 +31,7 @@ function ThemeToggle() {
 
 export function Header() {
   const [open, setOpen] = useState(false)
+  const destination = useRef<string>(null)
   const { scrollYProgress } = useScroll()
   const progress = useSpring(scrollYProgress, { stiffness: 160, damping: 30 })
 
@@ -72,7 +73,20 @@ export function Header() {
               <Menu />
             </Button>
           </SheetTrigger>
-          <SheetContent>
+          <SheetContent
+            onCloseAutoFocus={(e) => {
+              // Returning focus to the menu button would cancel the scroll, so
+              // go to the chosen section only once the sheet has closed.
+              const hash = destination.current
+              if (!hash) return
+              e.preventDefault()
+              destination.current = null
+              requestAnimationFrame(() => {
+                history.pushState(null, "", hash)
+                document.querySelector(hash)?.scrollIntoView()
+              })
+            }}
+          >
             <SheetHeader>
               <SheetTitle>Menu</SheetTitle>
               <SheetDescription className="sr-only">
@@ -84,7 +98,11 @@ export function Header() {
                 <a
                   key={item.href}
                   href={item.href}
-                  onClick={() => setOpen(false)}
+                  onClick={(e) => {
+                    e.preventDefault()
+                    destination.current = item.href
+                    setOpen(false)
+                  }}
                   className="border-b py-3.5 text-lg font-medium"
                 >
                   {item.label}
