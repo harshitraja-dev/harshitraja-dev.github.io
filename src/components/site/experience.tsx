@@ -27,18 +27,10 @@ export function Experience() {
           />
           {experience.map((job) => (
             <li key={job.period} className="pb-16 last:pb-0">
-              <Reveal className="grid gap-x-12 gap-y-6 lg:grid-cols-[15rem_minmax(0,1fr)]">
-                <div>
-                  <p className="text-sm text-muted-foreground tabular-nums">
-                    {job.period}
-                  </p>
-                  <p className="mt-3 display text-5xl text-signal">
-                    {job.result.value}
-                  </p>
-                  <p className="mt-2 max-w-52 text-sm text-muted-foreground">
-                    {job.result.label}
-                  </p>
-                </div>
+              <Reveal className="grid gap-x-12 gap-y-2 lg:grid-cols-[12rem_minmax(0,1fr)]">
+                <p className="text-muted-foreground tabular-nums lg:pt-1">
+                  {job.period}
+                </p>
                 <div>
                   <h3 className="text-2xl font-semibold">{job.title}</h3>
                   <p className="mt-1 text-muted-foreground">{job.company}</p>
