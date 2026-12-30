@@ -1,10 +1,24 @@
-import { StrictMode } from 'react';
-import { createRoot } from 'react-dom/client';
-import App from './App.tsx';
-import './index.css';
+import { MotionConfig } from "motion/react"
+import { ThemeProvider } from "next-themes"
+import { StrictMode } from "react"
+import { createRoot } from "react-dom/client"
 
-createRoot(document.getElementById('root')!).render(
+import App from "./App.tsx"
+import "./index.css"
+
+createRoot(document.getElementById("root")!).render(
   <StrictMode>
-    <App />
+    {/* index.html already sets the theme before paint, so next-themes' own script stays inert. */}
+    <ThemeProvider
+      attribute="class"
+      defaultTheme="system"
+      enableSystem
+      disableTransitionOnChange
+      scriptProps={{ type: "application/json" }}
+    >
+      <MotionConfig reducedMotion="user">
+        <App />
+      </MotionConfig>
+    </ThemeProvider>
   </StrictMode>
-);
+)
