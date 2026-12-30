@@ -16,16 +16,20 @@ import { RESUME_URL, SKILLS_HUB_URL, nav } from "@/data/site"
 
 function ThemeToggle() {
   const { resolvedTheme, setTheme } = useTheme()
-  const dark = resolvedTheme === "dark"
+  const dark = resolvedTheme !== "light"
   return (
-    <Button
-      variant="ghost"
-      size="icon"
-      aria-label={dark ? "Switch to light theme" : "Switch to dark theme"}
-      onClick={() => setTheme(dark ? "light" : "dark")}
-    >
-      {dark ? <Sun /> : <Moon />}
-    </Button>
+    <>
+      {/* Colours the browser bar on phones; React moves it into <head>. */}
+      <meta name="theme-color" content={dark ? "#14181c" : "#f6f8f9"} />
+      <Button
+        variant="ghost"
+        size="icon"
+        aria-label={dark ? "Switch to light theme" : "Switch to dark theme"}
+        onClick={() => setTheme(dark ? "light" : "dark")}
+      >
+        {dark ? <Sun /> : <Moon />}
+      </Button>
+    </>
   )
 }
 

@@ -11,8 +11,8 @@ createRoot(document.getElementById("root")!).render(
     {/* index.html already sets the theme before paint, so next-themes' own script stays inert. */}
     <ThemeProvider
       attribute="class"
-      defaultTheme="system"
-      enableSystem
+      defaultTheme="dark"
+      enableSystem={false}
       disableTransitionOnChange
       scriptProps={{ type: "application/json" }}
     >
