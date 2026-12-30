@@ -147,9 +147,9 @@ export function Work() {
           ))}
         </ToggleGroup>
       </div>
-      <ul className="mt-8 border-t">
+      <ul className="relative mt-8 overflow-hidden rounded-xl border">
         <AnimatePresence initial={false} mode="popLayout">
-          {shown.map((p) => (
+          {shown.map((p, i) => (
             <motion.li
               key={p.title}
               layout="position"
@@ -157,7 +157,7 @@ export function Work() {
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
               transition={{ duration: 0.28 }}
-              className="grid gap-x-10 gap-y-2 border-b py-6 md:grid-cols-[minmax(0,1fr)_minmax(0,1.7fr)_6.5rem]"
+              className={`grid gap-x-10 gap-y-2 px-5 py-6 transition-colors hover:bg-accent sm:px-7 md:grid-cols-[minmax(0,1fr)_minmax(0,1.7fr)_6.5rem] ${i % 2 ? "bg-stripe" : "bg-card"}`}
             >
               <div>
                 <h4 className="font-heading text-lg font-semibold">

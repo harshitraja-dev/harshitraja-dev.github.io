@@ -9,6 +9,7 @@
 @theme inline {
   --font-heading: "Archivo Variable", "Inter Variable", sans-serif;
   --color-signal: var(--signal);
+  --color-stripe: var(--stripe);
   --font-sans: "Inter Variable", sans-serif;
   --color-sidebar-ring: var(--sidebar-ring);
   --color-sidebar-border: var(--sidebar-border);
@@ -84,6 +85,7 @@
   --sidebar-border: oklch(0.922 0 0);
   --sidebar-ring: oklch(0.708 0 0);
   --signal: oklch(0.575 0.19 37);
+  --stripe: oklch(0.955 0.006 235);
 }
 
 .dark {
@@ -119,6 +121,7 @@
   --sidebar-border: oklch(1 0 0 / 10%);
   --sidebar-ring: oklch(0.556 0 0);
   --signal: oklch(0.72 0.17 42);
+  --stripe: oklch(0.275 0.013 245);
 }
 
 @layer base {
